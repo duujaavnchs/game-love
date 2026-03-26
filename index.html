@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Babygirl 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+    overflow: hidden;
+    text-align: center;
+    color: #ff4da6;
+}
+
+.container {
+    margin-top: 120px;
+    z-index: 2;
+    position: relative;
+}
+
+h2 {
+    font-size: 26px;
+    transition: 0.5s;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background: #ff66b2;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+input {
+    padding: 10px;
+    border-radius: 15px;
+    border: none;
+    margin-top: 15px;
+}
+
+/* Floating hearts background */
+.heart {
+    position: absolute;
+    color: #ff99cc;
+    animation: float 6s infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="question">Wash katbghini alhbiba dyalii ? 💖</h2>
+
+    <div id="buttons">
+        <button onclick="firstYes()">Yes 💘</button>
+        <button onclick="firstNo()">No 💔</button>
+    </div>
+
+    <div id="inputArea"></div>
+</div>
+
+<script>
+
+// YES FLOW
+function firstYes() {
+    document.getElementById("question").innerText = "sure hbibaa ? 💕";
+    document.getElementById("buttons").innerHTML = `
+        <button onclick="secondYes()">Yes 💖</button>
+        <button onclick="secondNo()">No 💔</button>
+    `;
+}
+
+// Question 2 YES
+function secondYes() {
+    document.getElementById("question").innerText = "say it louder bash ntay9k";
+    document.getElementById("buttons").innerHTML = "";
+
+    document.getElementById("inputArea").innerHTML = `
+        <input id="userInput" placeholder="write something 💖">
+        <button onclick="finalYes()">Enter</button>
+    `;
+}
+
+// Question 2 NO (still YES flow)
+function secondNo() {
+    document.getElementById("question").innerText = "say it louder bash ntay9k";
+    document.getElementById("buttons").innerHTML = "";
+
+    document.getElementById("inputArea").innerHTML = `
+        <input id="userInput" placeholder="write something 💖">
+        <button onclick="finalYes()">Enter</button>
+    `;
+}
+
+function finalYes() {
+    document.getElementById("question").innerText = "3rftthhha love you too babygirl 🫶🏻💖";
+    document.getElementById("inputArea").innerHTML = "";
+}
+
+// NO FLOW
+function firstNo() {
+    document.getElementById("buttons").innerHTML = "";
+
+    // All questions have buttons except the last one
+    let questions = [
+        {
+            text: "3lash shno sbab? Gher fkri mzyan katbghini ?",
+            buttons: true
+        },
+        {
+            text: "wlkin ana kanbghiik, please bghini hta nti",
+            buttons: true
+        },
+        {
+            text: "It doesn't matter, I still loveee ya babygirl ❤️",
+            buttons: false
+        }
+    ];
+
+    let i = 0;
+
+    function nextQuestion() {
+        if(i >= questions.length) return;
+        document.getElementById("inputArea").innerHTML = "";
+
+        document.getElementById("question").innerText = questions[i].text;
+
+        if(questions[i].buttons) {
+            document.getElementById("buttons").innerHTML = `
+                <button onclick="next()">Yes 💖</button>
+                <button onclick="next()">No 💔</button>
+            `;
+        } else {
+            document.getElementById("buttons").innerHTML = "";
+        }
+
+        i++;
+    }
+
+    window.next = nextQuestion;
+
+    nextQuestion();
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
